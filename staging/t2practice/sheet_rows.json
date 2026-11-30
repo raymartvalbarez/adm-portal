@@ -1,0 +1,46 @@
+{
+ "quiz_schedule_tab_rows": [
+  [
+   "General Mathematics — Term 2 Exam Practice",
+   "Grade 11",
+   "N",
+   "",
+   "Term 2 Exam practice quiz (Dec 3–4 exam). 40 items (20 easy / 12 average / 8 difficult), new items, same competencies as the exam TOS. One submission per learner. Score only. No deadline."
+  ],
+  [
+   "Practical Research 1 — Term 2 Exam Practice",
+   "Grade 11",
+   "N",
+   "",
+   "Term 2 Exam practice quiz (Dec 3–4 exam). 40 items (20 easy / 12 average / 8 difficult), new items, same competencies as the exam TOS. One submission per learner. Score only. No deadline."
+  ],
+  [
+   "Practical Research 2 — Term 2 Exam Practice",
+   "Grade 12",
+   "N",
+   "",
+   "Term 2 Exam practice quiz (Dec 3–4 exam). 40 items (20 easy / 12 average / 8 difficult), new items, same competencies as the exam TOS. One submission per learner. Score only. No deadline."
+  ],
+  [
+   "Community Engagement, Solidarity and Citizenship (CESC) — Term 2 Exam Practice",
+   "Grade 12",
+   "N",
+   "",
+   "Term 2 Exam practice quiz (Dec 3–4 exam). 40 items (20 easy / 12 average / 8 difficult), new items, same competencies as the exam TOS. One submission per learner. Score only. No deadline."
+  ],
+  [
+   "Entrepreneurship — Term 2 Exam Practice",
+   "Grade 12",
+   "N",
+   "",
+   "Term 2 Exam practice quiz (Dec 3–4 exam). 40 items (20 easy / 12 average / 8 difficult), new items, same competencies as the exam TOS. One submission per learner. Score only. No deadline."
+  ]
+ ],
+ "quiz_schedule_columns": [
+  "Subject",
+  "Grade",
+  "Open (Y/N)",
+  "Deadline (Manila, yyyy-mm-dd hh:mm)",
+  "Notes"
+ ]
+}
