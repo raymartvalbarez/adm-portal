@@ -160,8 +160,8 @@ test("games section and the tab bar still clears the page", () => {
   assert.equal((html.match(/▶ Play/g) || []).length, 4);
   assert.equal((html.match(/🔒 Closed/g) || []).length, 0);
   for (const game of ["integer-racer", "integer-archer", "treasure-diver"]) {
-    assert.match(html, new RegExp('href="https://raymartvalbarez\\.github\\.io/' + game + '/\\?v=20261125a"'));
-    assert.match(html, new RegExp('https://raymartvalbarez\\.github\\.io/' + game + '/leaderboard\\.html\\?v=20261125a'));
+    assert.match(html, new RegExp('href="https://raymartvalbarez\\.github\\.io/' + game + '/\\?v=20261208a"'));
+    assert.match(html, new RegExp('https://raymartvalbarez\\.github\\.io/' + game + '/leaderboard\\.html\\?v=20261208a'));
   }
   assert.match(html, /href="https:\/\/raymartvalbarez\.github\.io\/island-navigator\/\?v=20261118b"/);
   assert.match(html, /island-navigator\/leaderboard\.html\?v=20261118b/);
