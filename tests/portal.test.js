@@ -143,6 +143,11 @@ test("games section and the tab bar still clears the page", () => {
   let html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
   const gamesSh = fs.readFileSync(path.join(root, "scripts/games.sh"), "utf8");
+  // Math Basketball (added Dec 8) has its own card wrapper, like the duel card; exclude it from the four daily-round checks.
+  const bStart = html.indexOf('<div class="card gm" id="bballcard">');
+  const bEnd = html.indexOf('<div class="card gm" id="duelcard">');
+  assert.ok(bStart > 0 && bEnd > bStart);
+  html = html.slice(0, bStart) + html.slice(bEnd);
   const duelCard = (html.match(/<div class="card gm" id="duelcard">.*?<\/div><\/div><\/div>/s) || [""])[0];
   html = html.replace(duelCard, "");
   assert.match(gamesSh, /open\|close/);
@@ -152,7 +157,7 @@ test("games section and the tab bar still clears the page", () => {
   assert.match(gamesSh, /island-navigator/);
   assert.match(gamesSh, /revert --no-commit/);
   // Nov 25: Racer, Archer, Diver open (Play, 1 try); Island Navigator and Duel left as they were (Play).
-  assert.match(html, /Open now: Integer Racer, Integer Archer, Treasure Diver, Island Navigator, and Integer Duel/);
+  assert.match(html, /Open now: Integer Racer, Integer Archer, Treasure Diver, Island Navigator, Math Basketball, and Integer Duel/);
   assert.match(html, /Integer Racer, Integer Archer, Treasure Diver, and Island Navigator are open \(1 try per learner\)/);
   assert.doesNotMatch(html, /are closed/);
   assert.doesNotMatch(html, /Games are open today|Each learner gets only 1 try per game|Still 1 try per game/);
@@ -750,4 +755,18 @@ test("episode heading does not repeat the Episode N prefix when the title alread
   const app = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
   assert.match(app, /episodeHeading\(ep\.ep,ep\.title\)/);
   assert.match(app, /episodeBaseTitle\(e\.ep,e\.title\)/);
+});
+
+test("Math Basketball card is listed in Games with Play and Leaderboard, and untouched by games.sh", () => {
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const gamesSh = fs.readFileSync(path.join(root, "scripts/games.sh"), "utf8");
+  const card = (html.match(/<div class="card gm" id="bballcard">.*?<\/div><\/div><\/div>/s) || [""])[0];
+  assert.ok(card, "basketball card present");
+  assert.ok(html.indexOf('id="bballcard"') > html.indexOf('id="glist"'));
+  assert.ok(html.indexOf('id="bballcard"') < html.indexOf('id="duelcard"'));
+  assert.match(card, /<h3>Math Basketball<\/h3>/);
+  assert.match(card, /href="https:\/\/raymartvalbarez\.github\.io\/math-basketball\/\?v=20261208b"[^>]*>▶ Play</);
+  assert.match(card, /href="https:\/\/raymartvalbarez\.github\.io\/math-basketball\/leaderboard\.html\?v=20261208b"[^>]*>🏆 Leaderboard</);
+  assert.doesNotMatch(card, /Closed|closed/);
+  assert.doesNotMatch(gamesSh, /GAMES=\([^)]*math-basketball/);
 });
