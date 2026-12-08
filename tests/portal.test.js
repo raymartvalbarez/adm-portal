@@ -165,11 +165,11 @@ test("games section and the tab bar still clears the page", () => {
   assert.equal((html.match(/▶ Play/g) || []).length, 4);
   assert.equal((html.match(/🔒 Closed/g) || []).length, 0);
   for (const game of ["integer-racer", "integer-archer", "treasure-diver"]) {
-    assert.match(html, new RegExp('href="https://raymartvalbarez\\.github\\.io/' + game + '/\\?v=' + (game === "integer-archer" ? "20261208c" : "20261208a") + '"'));
-    assert.match(html, new RegExp('https://raymartvalbarez\\.github\\.io/' + game + '/leaderboard\\.html\\?v=20261208a'));
+    assert.match(html, new RegExp('href="https://raymartvalbarez\\.github\\.io/' + game + '/\\?v=' + "20261208d" + '"'));
+    assert.match(html, new RegExp('https://raymartvalbarez\\.github\\.io/' + game + '/leaderboard\\.html\\?v=20261208d'));
   }
-  assert.match(html, /href="https:\/\/raymartvalbarez\.github\.io\/island-navigator\/\?v=20261118b"/);
-  assert.match(html, /island-navigator\/leaderboard\.html\?v=20261118b/);
+  assert.match(html, /href="https:\/\/raymartvalbarez\.github\.io\/island-navigator\/\?v=20261208d"/);
+  assert.match(html, /island-navigator\/leaderboard\.html\?v=20261208d/);
   for (const game of ["integer-racer", "integer-archer", "treasure-diver", "island-navigator"]) {
     assert.match(html, new RegExp("https://raymartvalbarez\\.github\\.io/" + game + "/leaderboard\\.html\\?v=\\d{8}[a-z]"));
   }
@@ -765,8 +765,8 @@ test("Math Basketball card is listed in Games with Play and Leaderboard, and unt
   assert.ok(html.indexOf('id="bballcard"') > html.indexOf('id="glist"'));
   assert.ok(html.indexOf('id="bballcard"') < html.indexOf('id="duelcard"'));
   assert.match(card, /<h3>Math Basketball<\/h3>/);
-  assert.match(card, /href="https:\/\/raymartvalbarez\.github\.io\/math-basketball\/\?v=20261208b"[^>]*>▶ Play</);
-  assert.match(card, /href="https:\/\/raymartvalbarez\.github\.io\/math-basketball\/leaderboard\.html\?v=20261208b"[^>]*>🏆 Leaderboard</);
+  assert.match(card, /href="https:\/\/raymartvalbarez\.github\.io\/math-basketball\/\?v=20261208mb"[^>]*>▶ Play</);
+  assert.match(card, /href="https:\/\/raymartvalbarez\.github\.io\/math-basketball\/leaderboard\.html\?v=20261208mb"[^>]*>🏆 Leaderboard</);
   assert.doesNotMatch(card, /Closed|closed/);
   assert.doesNotMatch(gamesSh, /GAMES=\([^)]*math-basketball/);
 });
